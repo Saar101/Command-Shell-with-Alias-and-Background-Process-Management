@@ -1,0 +1,112 @@
+# README: Command Shell with Alias and Background Process Management
+
+---
+
+### Overview
+
+This project implements a basic command-line shell in C with support for alias management and background process handling. The shell allows users to define and remove command aliases, run commands in the background, and manage these processes effectively.
+
+---
+
+### Features
+
+1. **Alias Management**
+   - **Alias Definition**: Users can define aliases for commands using the `alias` keyword.
+   - **Alias Removal**: Aliases can be removed using the `unalias` keyword.
+   - **Alias Listing**: Current aliases can be listed using the `alias` command with no arguments.
+
+2. **Background Process Management**
+   - **Process Execution**: Commands can be run in the background by appending `&` to the command.
+   - **Process Listing**: The `jobs` command lists all currently running background processes.
+   - **Process Removal**: Background processes are automatically removed from the list when they complete.
+
+3. **Command Execution**
+   - Commands are executed by forking a new process. The shell can handle regular commands, aliases, and commands with multiple arguments.
+   - **Error Redirection**: The shell supports redirecting error output to files using the `2>` operator.
+
+4. **Script Execution**
+   - **Source Command**: The `source` command reads and executes commands from a specified script file.
+
+5. **Apostrophe Handling**
+   - Handles and processes arguments enclosed in double quotes.
+
+---
+
+### Core Functions
+
+1. **`aliasFunction`**
+   - Manages alias creation and removal based on user commands.
+
+2. **`ExecCommand`**
+   - Executes commands, considering aliases and the number of arguments provided.
+
+3. **`StringScanning`**
+   - Parses the input command to identify and handle various scenarios like aliases, background execution, etc.
+
+4. **`divide_ump`**
+   - Handles commands connected with `&&` and `||` operators and divides them for sequential execution.
+
+5. **`saving_backround`**
+   - Saves background processes into a linked list for tracking and management.
+
+6. **`print_process_list`**
+   - Lists all background processes currently managed by the shell.
+
+7. **`handleErrorRedirection`**
+   - Redirects error outputs to specified files.
+
+8. **`SourceScriptReading`**
+   - Reads and executes commands from a script file.
+
+---
+
+### Data Structures
+
+1. **Alias Management (`LinekdList`, `Node`)**
+   - **`Node`**: Stores an alias command and its mapped value.
+   - **`LinekdList`**: Linked list structure to manage aliases.
+
+2. **Process Management (`LinekdListProcess`, `ProcessNode`)**
+   - **`ProcessNode`**: Stores details of a background process.
+   - **`LinekdListProcess`**: Linked list structure to manage background processes.
+
+---
+
+### Signal Handling
+
+- **`handler`**: Signal handler for `SIGCHLD` to clean up finished background processes.
+
+---
+
+### Usage
+
+1. **Start the Shell**:
+   - Run the compiled executable to start the shell.
+   
+2. **Define Alias**:
+   - Use `alias name='command'` to create an alias.
+   
+3. **Remove Alias**:
+   - Use `unalias name` to remove an alias.
+   
+4. **List Aliases**:
+   - Simply type `alias` to list all current aliases.
+   
+5. **Execute Command in Background**:
+   - Append `&` to any command to run it in the background.
+   
+6. **List Background Processes**:
+   - Use `jobs` to list all running background processes.
+   
+7. **Execute Script**:
+   - Use `source filename` to run commands from a script file.
+
+---
+
+### Compilation
+
+- Compile the code using a C compiler like `gcc`. For example:
+  ```sh
+  gcc -o shell shell.c
+
+
